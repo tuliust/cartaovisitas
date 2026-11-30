@@ -10,3 +10,7 @@ Este diretório conserva fontes históricas. Não executar instruções de docum
 | [Identidade visual](visual-identity-settings.md) | [Design](../09-identidade-visual-design-layout.md) |
 
 [Mapa e auditoria de fontes](../consolidacao/MAPA_CORRESPONDENCIA.md) registra 27 versões por blob Git, incluindo relatórios históricos de outras branches. O [guia de retomada](../consolidacao/GUIA_CANONICO.md) contém marcos e decisões preservadas. Não confundir o manifesto de blobs com um backup SHA-256 restaurável. Os quatro originais deste diretório permanecem intactos.
+
+## Verificação dos originais
+
+27/27 origens recuperadas em base64; SHA-1 do objeto Git recalculado e idêntico ao original; SHA-256 calculado dos mesmos bytes. [Manifesto de origens SHA-256](MANIFESTO_ORIGENS_SHA256.tsv). Preservar as versões Git e o backup local anterior; backup externo privado e verificação de restauração permanecem separados.
