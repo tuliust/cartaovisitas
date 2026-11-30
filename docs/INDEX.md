@@ -81,3 +81,7 @@ Ao concluir cada frente, atualizar somente os documentos temáticos afetados; re
 ### Encerramento de uma frente
 
 > Conferir diff, SHA, testes efetivamente realizados, resultado e limitações. Atualizar documentação canônica, roadmap e registros pertinentes, preservar histórico e referências. Separar documentação, integração na main, deployment e homologação. Informar próxima ação concreta.
+
+## Integração documental sem publicação — 30/11/2026
+
+A regra temporária `git.deploymentEnabled.main: false` em `vercel.json` destina-se exclusivamente a permitir a adoção dos documentos na main sem deployment automático. Não modifica o aplicativo publicado nem autoriza desativar proteções, alterar dados ou efetuar release. Antes da próxima publicação técnica autorizada, após reconciliação, build, QA e rollback, remover apenas a entrada `main: false` em revisão explícita; preservar outras regras. A publicação técnica não é parte do aceite documental. Conferir estado efetivo da Vercel por SHA e registrar evidência.
