@@ -22,16 +22,14 @@ export default function InstitutionalEmailField({
   autoComplete = 'username',
 }: InstitutionalEmailFieldProps) {
   const inputRef = useRef<HTMLInputElement>(null)
-  const [error, setError] = useState('')
+  const [validation, setValidation] = useState({ prefix: '', error: '' })
+  const visibleError = value && validation.prefix === value ? validation.error : ''
   const domainDescriptionId = `${id}-domain`
   const errorId = `${id}-error`
 
   useEffect(() => {
-    if (!value) {
-      setError('')
-      inputRef.current?.setCustomValidity('')
-    }
-  }, [value])
+    inputRef.current?.setCustomValidity(visibleError)
+  }, [visibleError])
 
   return (
     <div className="auth-form-field institutional-email-field">
@@ -49,13 +47,13 @@ export default function InstitutionalEmailField({
           autoCorrect="off"
           spellCheck={false}
           value={value}
-          aria-describedby={`${domainDescriptionId}${error ? ` ${errorId}` : ''}`}
-          aria-invalid={error ? true : undefined}
+          aria-describedby={`${domainDescriptionId}${visibleError ? ` ${errorId}` : ''}`}
+          aria-invalid={visibleError ? true : undefined}
           onChange={(event) => {
             const parsed = parseInvestEmailInput(event.target.value)
             onChange(parsed.prefix)
-            setError(parsed.error)
-            event.currentTarget.setCustomValidity(parsed.error)
+            setValidation({ prefix: parsed.prefix, error: parsed.error })
+            event.currentTarget.setCustomValidity(parsed.prefix ? parsed.error : '')
           }}
           placeholder="seu.nome"
         />
@@ -63,9 +61,9 @@ export default function InstitutionalEmailField({
           {INVEST_EMAIL_DOMAIN}
         </span>
       </span>
-      {error ? (
+      {visibleError ? (
         <small id={errorId} className="auth-inline-error" role="alert">
-          {error}
+          {visibleError}
         </small>
       ) : null}
     </div>
