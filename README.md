@@ -98,7 +98,7 @@ RLS deve permanecer habilitado. A função `public.is_admin()` governa o acesso 
 
 ## Documentação canônica
 
-Consulte o [índice canônico](docs/INDEX.md) e o [guia de continuidade](docs/consolidacao/README.md).
+Comece pelo [índice canônico e instruções permanentes](docs/INDEX.md). Consulte o [guia de retomada](docs/consolidacao/GUIA_CANONICO.md), a [auditoria e mapa de fontes](docs/consolidacao/MAPA_CORRESPONDENCIA.md) e o [arquivo histórico](docs/archive/README.md). Os documentos especializados são a fonte ativa por assunto; os históricos não constituem instruções vigentes.
 
 ## Status funcional
 

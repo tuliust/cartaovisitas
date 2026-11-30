@@ -1,6 +1,6 @@
 # Índice da documentação canônica
 
-Esta pasta concentra a documentação oficial do sistema de cartões digitais da Invest RS.
+Esta pasta concentra a documentação oficial do sistema de cartões digitais da Invest RS. Revisão de 30/11/2026: [base revisada e validada localmente](https://github.com/tuliust/cartaovisitas/commit/1289453a41fe58a220ead2e210080a0e20175073). A [PR #9](https://github.com/tuliust/cartaovisitas/pull/9) acompanha a integração documental; a homologação funcional permanece separada.
 
 [Continuidade e consolidação de 30/11/2026](consolidacao/README.md) — consultar antes de retomar ou alterar ambientes.
 
@@ -60,3 +60,24 @@ Esta pasta concentra a documentação oficial do sistema de cartões digitais da
 - Scripts SQL executados permanecem no repositório para rastreabilidade.
 - `docs/archive/` é histórico e não constitui documentação normativa.
 - Evitar duplicar explicações completas: documentos secundários devem apontar para a fonte de verdade.
+
+## Hierarquia das evidências
+
+- Decisão expressa do responsável define requisito; o código no SHA inspecionado demonstra implementação; catálogo efetivo do banco demonstra configuração; deployment e teste funcional são evidências distintas. Se divergirem, registrar data, fonte, SHA e escopo, sem transformar defeito em requisito.
+- Classificar o que se afirma: requisito, proposta, implementação versionada, estado observado, relato do responsável, teste sintético, QA funcional ou homologação. Build, HTTP 200 e READY não substituem aceite.
+- O controle operacional privado é fonte viva de IDs e estados; o [backlog](13-roadmap-decisoes-e-backlog.md) registra requisitos e decisões, e o [roadmap operacional](consolidacao/ROADMAP.md) ordena a retomada. Não replicar contagens de ações.
+- [Arquivo histórico](archive/README.md) e [mapa de fontes e auditoria](consolidacao/MAPA_CORRESPONDENCIA.md) preservam evidências; não são ordens de execução.
+
+## Instruções permanentes para novos chats e agentes
+
+Trabalhar exclusivamente no CartaoVisitas (tuliust/cartaovisitas) nesta frente. Ler este índice e o documento responsável pelo assunto; conferir Git, SHA, ambiente e escopo antes de recomendar ou executar alterações. Preservar os seis temas institucionais e suas personalizações, o banco original e o histórico. A recuperação local está encerrada; não substituir dados por mocks nem executar bootstrap no banco original. Wallet permanece standby; integrações reais requerem aceite próprio. Testes de escrita exigem ambiente isolado e dados sintéticos; QR rastreável, convites e recuperação de senha podem ter efeitos reais. Não publicar credenciais, dados pessoais, logs sensíveis ou detalhes de segurança inéditos. Não executar migrations, reparos, deploy ou automações apenas para reorganizar documentação. Não pressupor Codex disponível: usar conectores ou VS Code manual quando apropriado. Verificar autorização, gatilhos, backup e reversão antes de operações que possam afetar ambientes. A consolidação documental não autoriza release.
+
+Ao concluir cada frente, atualizar somente os documentos temáticos afetados; registrar decisões superadas no histórico, manter o mapa de fontes e a rastreabilidade. Registrar critérios, testes reais, pendências e limites no controle operacional por ID. Não criar novos guias mestres ou cópias ativas de regras existentes. Não marcar como concluída uma etapa que não cumpriu seu aceite.
+
+### Abertura de uma frente
+
+> Frente: [objetivo]. Ler este índice, documentos temáticos e evidências. Verificar SHA e ambiente; apresentar diagnóstico, escopo, divergências, riscos e critérios de aceite. Preservar dados, identidade visual e decisões vigentes. Executar somente o que cabe na autorização.
+
+### Encerramento de uma frente
+
+> Conferir diff, SHA, testes efetivamente realizados, resultado e limitações. Atualizar documentação canônica, roadmap e registros pertinentes, preservar histórico e referências. Separar documentação, integração na main, deployment e homologação. Informar próxima ação concreta.

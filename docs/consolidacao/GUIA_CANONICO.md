@@ -4,12 +4,7 @@
 
 ## Fontes por assunto
 
-- [Produto](../01-visao-geral.md), [rotas e perfis](../05-rotas-fluxos-e-perfis.md), [cartão, vCard, QR, assinatura e Wallet](../06-cartao-vcard-qr-assinatura-wallet.md).
-- [Arquitetura](../02-arquitetura-tecnica.md), [ambientes](../03-ambientes-variaveis-deploy.md), [banco e Storage](../04-banco-supabase-rls-storage.md), [scripts históricos](../appendix-sql-scripts.md).
-- [Administração](../07-admin-cartoes-usuarios-auditoria.md), [importação CSV](../08-importacao-csv.md).
-- [Design](../09-identidade-visual-design-layout.md), [responsividade e acessibilidade](../10-responsividade-acessibilidade-e-toasts.md).
-- [Segurança](../11-seguranca-governanca-e-operacao.md), [QA](../12-qa-checklists.md), [backlog](../13-roadmap-decisoes-e-backlog.md).
-- [PWA](../14-pwa-instalacao-e-compartilhamento.md), [e-mails](../15-emails-transacionais-resend.md), [Wallet](../wallet-setup.md).
+O [índice canônico e instruções permanentes](../INDEX.md) define a responsabilidade exclusiva dos documentos temáticos. Não duplicar a lista nem os contratos neste guia de retomada.
 
 ## Histórico e decisões preservadas
 

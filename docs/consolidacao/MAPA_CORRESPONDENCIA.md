@@ -33,3 +33,21 @@ O inventário de fontes históricas abaixo é distinto do manifesto SHA-256 do b
 | [RELATORIO_DE_RETOMADA_2026-11-23.md](https://github.com/tuliust/cartaovisitas/blob/985296255e9e7b8392451bd63e486f6022fed9de/RELATORIO_DE_RETOMADA_2026-11-23.md) | `620c7a629d99585b6db795e8e238cb6715c83bbd` |
 | [STATUS_E_CONTINUIDADE.md](https://github.com/tuliust/cartaovisitas/blob/985296255e9e7b8392451bd63e486f6022fed9de/STATUS_E_CONTINUIDADE.md) | `98dbb81d48d9bdbea31ac01b1c93ea58b1735ca0` |
 | [docs/sql/reconciliacao-migrations-2026-11-26.md](https://github.com/tuliust/cartaovisitas/blob/db1b612da5ffb022b560fe9a9006455fe8ad8b14/docs/sql/reconciliacao-migrations-2026-11-26.md) | `b0923bec4699bcb284fb4c877d4c4e1d162d06e5` |
+
+## Correspondência temática e tratamento editorial
+
+| Fonte histórica ou tema | Destino vigente | Tratamento |
+|---|---|---|
+| README, visão geral, rotas | [Visão geral](../01-visao-geral.md), [rotas](../05-rotas-fluxos-e-perfis.md) | Distinguir interface autenticada e endpoints técnicos públicos; corrigir visualização administrativa. |
+| admin-users-and-invites | [Administração](../07-admin-cartoes-usuarios-auditoria.md), [e-mails](../15-emails-transacionais-resend.md) | Pré-cadastro e convites via Auth; Resend direto planejado. |
+| importacao-cartoes | [CSV](../08-importacao-csv.md) | Cabeçalhos e falhas parciais; não presumir atomicidade. |
+| share-metadata | [PWA](../14-pwa-instalacao-e-compartilhamento.md), [backlog](../13-roadmap-decisoes-e-backlog.md) | Preservar decisão sobre metadados e ausência de service worker. |
+| visual-identity-settings | [Design](../09-identidade-visual-design-layout.md), [responsividade](../10-responsividade-acessibilidade-e-toasts.md) | Seis variantes e personalizações preservadas. |
+| Relatórios de recuperação e reconciliação SQL | [Retomada](GUIA_CANONICO.md), [contrato](CONTRATO_OPERACIONAL.md), [apêndice SQL](../appendix-sql-scripts.md) | Recuperação local encerrada; não reaplicar migration visual histórica; produção é etapa independente. |
+| Demais documentos numerados e Wallet | [Índice canônico](../INDEX.md) | Preservados por responsabilidade existente, sem renomear links ou perder requisitos. |
+
+## Auditoria e evidências da revisão de 30/11/2026
+
+Na base [1289453](https://github.com/tuliust/cartaovisitas/commit/1289453a41fe58a220ead2e210080a0e20175073), o responsável executou três lotes no VS Code: 23 Markdown alterados (+154/-24), 28/28 cópias locais com SHA-256 correspondente, 27/27 referências Git, 28 documentos UTF-8, 55/55 caminhos relativos e diff sem erros. O GitHub recebeu as mesmas alterações; o responsável confirmou diff local/remoto = 0 e HEAD/upstream 1289453, 0 0, limpo. Esses números descrevem a base anterior ao complemento de índice e histórico, não uma nova execução de testes.
+
+Preservação: originais locais foram conferidos pelo responsável; os blobs históricos estão referenciados acima. Não há prova de restauração integral do produto, verificação de âncoras/URLs externas, cobertura semântica linha a linha de todas as fontes ou QA funcional nesta revisão. A [PR #9](https://github.com/tuliust/cartaovisitas/pull/9) registra integração documental; a [issue #7](https://github.com/tuliust/cartaovisitas/issues/7) acompanha homologação. O projeto é público; evidências internas, arquivos sensíveis e informações pessoais permanecem na gestão privada.

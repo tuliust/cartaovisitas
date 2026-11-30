@@ -7,4 +7,4 @@
 - [Roadmap](ROADMAP.md)
 - [Mapa de fontes](MAPA_CORRESPONDENCIA.md)
 
-O [índice canônico existente](../INDEX.md) continua sendo a referência dos documentos especializados. Nenhum original foi removido.
+O [índice canônico e instruções permanentes](../INDEX.md) é a entrada principal do projeto. Esta pasta contém documentos complementares de continuidade, contrato operacional, sequência de trabalho e evidências; não substitui o índice nem os contratos especializados. Consulte o [arquivo histórico](../archive/README.md). Nenhum original foi removido.
