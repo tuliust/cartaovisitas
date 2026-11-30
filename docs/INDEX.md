@@ -46,9 +46,16 @@ Esta pasta concentra a documentação oficial do sistema de cartões digitais da
 | Execução e rastreabilidade SQL | `appendix` |
 | Certificados e ativação Wallet | `wallet-setup` |
 
+## Continuidade operacional
+
+- [Guia de retomada](consolidacao/GUIA_CANONICO.md).
+- [Contrato operacional](consolidacao/CONTRATO_OPERACIONAL.md).
+- [Roadmap operacional](consolidacao/ROADMAP.md).
+- [Mapa de documentos históricos](consolidacao/MAPA_CORRESPONDENCIA.md).
+
 ## Política documental
 
-- O código implementado e as migrations aplicadas prevalecem sobre descrições antigas.
+- O código versionado define a implementação; o schema efetivo define o estado do banco; decisões aprovadas definem requisitos e restrições. Divergências devem ser registradas e reconciliadas, sem presumir homologação.
 - Documentos de roadmap não autorizam implementação automática.
 - Scripts SQL executados permanecem no repositório para rastreabilidade.
 - `docs/archive/` é histórico e não constitui documentação normativa.

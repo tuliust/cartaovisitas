@@ -50,6 +50,7 @@ A rota legada `/meu-cartao/guia` redireciona para `/guia-de-utilizacao`.
 /admin/cartoes
 /admin/cartoes/novo
 /admin/cartoes/:id/editar
+/admin/cartoes/:id/visualizar
 /admin/usuarios
 /admin/auditoria
 /admin/configuracoes

@@ -112,6 +112,12 @@ usage_guide — público
 
 O Guia utiliza a rota canônica `/guia-de-utilizacao`. Registros públicos e publicados são legíveis por visitantes conforme a policy existente.
 
+### `user_pre_registrations`
+
+Registra pré-cadastros institucionais, com e-mail único, nome, cargo, departamento, status inactive ou pending e vínculo opcional ao usuário Auth.
+
+A migration 202607140001 define a estrutura e a política de leitura administrativa. A configuração efetiva do banco remoto precisa ser validada separadamente.
+
 ### `password_reset_rate_limits`
 
 Tabela privada utilizada pela Edge Function de recuperação de senha.
@@ -161,7 +167,9 @@ Usos:
 
 Não armazenar certificados Wallet ou secrets no Storage público.
 
-## Bootstrap
+## Bootstrap — somente ambiente novo e isolado
+
+Não executar scripts de criação ou inicialização sobre o banco original recuperado.
 
 A ordem operacional e os scripts históricos estão em `appendix-sql-scripts.md`.
 

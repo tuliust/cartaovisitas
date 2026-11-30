@@ -1,6 +1,6 @@
 # Índice de continuidade
 
-30/11/2026 — documentação preparada em branch isolada; integração e homologação pendentes.
+30/11/2026 — pacote de revisão documental e continuidade operacional. Consultar as evidências de validação e o controle de integração antes de considerar esta revisão publicada. A homologação funcional permanece independente.
 
 - [Guia de continuidade](GUIA_CANONICO.md)
 - [Contrato operacional](CONTRATO_OPERACIONAL.md)

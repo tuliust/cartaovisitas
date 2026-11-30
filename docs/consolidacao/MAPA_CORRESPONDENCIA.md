@@ -2,6 +2,8 @@
 
 30/11/2026 — 27 versões conferidas contra os blobs Git das árvores de origem. Nenhum documento histórico removido. SHA abaixo é identificador de blob Git, não checksum SHA-256 nem prova de backup restaurável.
 
+O inventário de fontes históricas abaixo é distinto do manifesto SHA-256 do backup documental local. Os dois mecanismos são complementares e devem ser verificados separadamente.
+
 | Origem imutável | Blob Git |
 |---|---|
 | [README.md](https://github.com/tuliust/cartaovisitas/blob/5fa1cd70fea5a0dd72c8410c5a294fff7c0e2d36/README.md) | `e2207399a4e6ad07ef1c37bf17fdb93a11e74fc9` |

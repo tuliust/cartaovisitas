@@ -12,6 +12,18 @@ git diff --stat
 git diff --name-only
 ```
 
+## Níveis de evidência
+
+- Auditoria documental: consistência das referências e contratos.
+- Auditoria estática: verificações de código e contrato visual.
+- Build: compilação, tipagem e geração de artefatos.
+- QA funcional: execução dos fluxos em ambiente isolado.
+- Homologação: aceite formal dos critérios aplicáveis.
+
+A aprovação de uma camada não comprova automaticamente as demais.
+
+Usar dados sintéticos para operações de escrita. Não enviar convites, alterar cartões reais ou gerar eventos de analytics em produção durante testes.
+
 ## Segurança
 
 - nenhum secret staged;
@@ -137,6 +149,14 @@ Após a implementação do Resend:
 - e-mail existente e inexistente devem produzir resposta externa uniforme;
 - nenhum token deve aparecer em log ou resposta;
 - entrega e links devem ser validados.
+
+## Sessão e inatividade
+
+- expiração após o período previsto;
+- sincronização entre abas;
+- retorno após inatividade;
+- encerramento seguro da sessão;
+- novo login e recuperação das preferências autorizadas.
 
 ## Área do colaborador
 

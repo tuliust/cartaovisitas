@@ -1,5 +1,13 @@
 # 13 — Roadmap, decisões e backlog
 
+## Marcos encerrados
+
+- Recuperação funcional local concluída em 24/11/2026.
+- Remoção da demonstração e reconexão ao banco original documentadas.
+- Homologação de produção constitui uma fase independente.
+
+Consultar o [guia de continuidade](consolidacao/GUIA_CANONICO.md) para as referências históricas e o [roadmap operacional](consolidacao/ROADMAP.md) para a sequência de trabalho.
+
 ## Em andamento
 
 ### Correções visuais finais

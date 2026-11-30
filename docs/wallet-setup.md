@@ -53,7 +53,7 @@ Depois da alteração:
 
 ## Variáveis de ambiente
 
-Configure somente no backend da Vercel:
+Referência para futura ativação autorizada. Não alterar as flags, certificados ou variáveis durante retomadas documentais. Quando a ativação for aprovada, configurar somente no backend da Vercel:
 
 ```text
 APPLE_WALLET_ENABLED=true

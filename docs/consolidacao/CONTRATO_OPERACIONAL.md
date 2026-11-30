@@ -5,6 +5,14 @@
 ## Ambientes e evolução
 Banco original é a referência dos dados. Usar backend e dados sintéticos isolados para escrita de teste. A sequência histórica de bootstrap está no [apêndice SQL](../appendix-sql-scripts.md); não reexecutar migrations ou seeds automaticamente. Reconciliação exige comparar schema, histórico, backup e teste isolado. Preservar seis variantes visuais e personalizações; mudanças de tokens devem ser aditivas, idempotentes e verificadas contra baseline.
 
+## Preservação e recuperação
+
+Backup documental, backup Git e backup de banco, Auth, Storage e configurações são entregáveis distintos.
+
+Validar integridade e capacidade de restauração de cada componente conforme seu escopo.
+
+A recuperação funcional local já encerrada não deve ser repetida por causa de pendências de homologação.
+
 ## Matriz de aceite (não executada nesta revisão)
 
 | Fluxo | Critério |

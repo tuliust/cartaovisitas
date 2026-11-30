@@ -8,6 +8,14 @@ O colaborador não cria temas livres nem envia backgrounds próprios.
 
 As seis variantes constituem a fonte de verdade para cores, opacidades, superfícies, bordas, ícones e botões. Componentes não devem criar paletas paralelas quando existir um token semântico equivalente.
 
+## Preservação das personalizações
+
+As configurações persistidas das variantes fazem parte dos dados do produto.
+
+Mudanças no modelo visual exigem reconciliação prévia, preservação dos valores personalizados, validação isolada e verificação das seis variantes.
+
+Não reaplicar migrations históricas apenas para atualizar a documentação ou alinhar a aparência local.
+
 ## Seis variantes
 
 ### Escuras

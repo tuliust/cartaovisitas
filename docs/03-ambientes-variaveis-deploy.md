@@ -158,7 +158,7 @@ git diff --check
 
 ## Deploy
 
-O push para `main` aciona deploy automático na Vercel.
+A integração Git pode acionar deployment automático na Vercel. Antes de push ou merge, verificar os gatilhos, ambiente de destino, autorização, backup e rollback. A branch documental não autoriza publicação.
 
 Depois do deploy, validar:
 
