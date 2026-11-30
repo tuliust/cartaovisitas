@@ -70,7 +70,7 @@ Os endpoints técnicos de vCard e QR mantêm suas regras próprias e podem ser u
 ## Frentes ainda abertas
 
 - correções finais desktop e mobile;
-- superfície sólida do modal PWA;
+- homologação visual da superfície sólida do modal PWA existente;
 - substituição ou complementação dos e-mails com Resend;
 - Apple Wallet real;
 - Google Wallet real;

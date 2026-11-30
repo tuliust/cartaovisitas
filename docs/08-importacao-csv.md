@@ -13,7 +13,7 @@ Em `/admin/cartoes`:
 
 ## Formato
 
-Arquivo CSV UTF-8 com BOM, separado por vírgula.
+Arquivo CSV UTF-8, separado por vírgula. O modelo exportado utiliza BOM; o parser aceita e remove o BOM quando presente.
 
 Arquivo gerado:
 
@@ -63,7 +63,7 @@ is_active
 
 ## Validações
 
-- colunas obrigatórias existem;
+- todos os cabeçalhos definidos no modelo devem existir, mesmo quando os valores de determinadas colunas são opcionais;
 - e-mail institucional;
 - slug válido;
 - duplicidade interna de e-mail;
@@ -99,6 +99,14 @@ Eventos:
 - `bulk_import_started`
 - `bulk_import_completed`
 - `bulk_import_failed`
+
+## Consistência da importação
+
+O processamento é sequencial. Não presumir atomicidade ou rollback integral do lote quando uma operação intermediária falhar.
+
+Antes de repetir uma importação após erro, reconciliar os registros já processados, evitar duplicidades e verificar a auditoria.
+
+Validar falhas parciais exclusivamente com dados sintéticos.
 
 ## Cuidados
 

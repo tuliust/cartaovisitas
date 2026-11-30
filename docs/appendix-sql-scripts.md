@@ -35,6 +35,14 @@ Atualiza de forma idempotente o registro `usage_guide`:
 
 A migration preserva o identificador e a data de criação do registro. A policy pública existente passa a autorizar a leitura anônima depois da mudança de visibilidade.
 
+## Migrations posteriores
+
+O inventário Git também contém migrations de conteúdo editorial, pré-cadastros e expansão de tokens visuais.
+
+A presença de um arquivo no repositório não comprova sua aplicação remota. Conferir schema, histórico efetivo e dependências antes de qualquer execução.
+
+Migrations que alteram configurações visuais persistidas exigem revisão específica para preservar personalizações existentes. Não reaplicar automaticamente.
+
 ## Repair
 
 ### `supabase/repairs/repair_managed_pages_utf8.sql`
@@ -46,7 +54,9 @@ A migration preserva o identificador e a data de criação do registro. A policy
 - idempotente;
 - preserva IDs, rotas e publicação.
 
-## Scripts canônicos de bootstrap
+## Scripts históricos de bootstrap
+
+Utilizar somente mediante revisão e autorização, em ambiente novo e isolado. Não reaplicar ao banco original recuperado.
 
 - `docs/supabase-base-schema.sql`
 - `docs/supabase-storage-business-card-assets.sql`
@@ -69,7 +79,7 @@ Scripts complementares legados devem permanecer por compatibilidade e rastreabil
 
 ## Histórico da CLI
 
-Quando um SQL é aplicado manualmente, reparar o histórico:
+Referência histórica de comandos da CLI. Qualquer reparo exige reconciliação prévia entre schema, migrations e histórico efetivo, além de autorização específica. Não executar automaticamente:
 
 ```powershell
 npx.cmd supabase migration repair <versao> --status applied

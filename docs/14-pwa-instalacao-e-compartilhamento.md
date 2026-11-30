@@ -4,7 +4,7 @@
 
 A aplicação possui manifest e fluxo de instalação.
 
-Não existe service worker nesta fase.
+Não existe service worker nesta fase. A instalação da aplicação não implica disponibilidade offline dos cartões, autenticação ou demais funcionalidades remotas.
 
 ## Manifest
 

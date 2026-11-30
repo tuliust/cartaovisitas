@@ -56,6 +56,14 @@ Nunca:
 - commitar;
 - incluir valor real na documentação.
 
+## Sessão e inatividade
+
+O ActivitySessionProvider implementa expiração por 30 minutos de inatividade no frontend, com sincronização de atividade entre abas.
+
+Esse controle complementa a sessão do Supabase Auth, mas não substitui autorização efetiva no backend nem RLS.
+
+Validar expiração, retorno à aplicação, múltiplas abas e novo login em ambiente isolado.
+
 ## Recuperação de senha
 
 A Edge Function:

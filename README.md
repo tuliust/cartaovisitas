@@ -1,6 +1,6 @@
 # Cartões digitais Invest RS
 
-Sistema institucional de cartões de visita digitais da Invest RS, com páginas públicas por colaborador, vCard multilíngue, QR Code rastreável, painel administrativo, governança de usuários, auditoria, importação em massa e identidade visual controlada.
+Sistema institucional de cartões de visita digitais da Invest RS, com interface autenticada por colaborador e endpoints públicos de contato autorizados, vCard multilíngue, QR Code rastreável, painel administrativo, governança de usuários, auditoria, importação em massa e identidade visual controlada.
 
 ## Stack
 
@@ -37,6 +37,7 @@ Sistema institucional de cartões de visita digitais da Invest RS, com páginas 
 - `/admin/cartoes` — gestão de cartões.
 - `/admin/cartoes/novo` — criação de cartão.
 - `/admin/cartoes/:id/editar` — edição de cartão.
+- `/admin/cartoes/:id/visualizar` — visualização administrativa do cartão.
 - `/admin/usuarios` — usuários, perfis, status e convites.
 - `/admin/auditoria` — histórico de ações administrativas.
 - `/admin/configuracoes` — identidade visual, assets e branding.
@@ -76,7 +77,7 @@ GOOGLE_WALLET_ENABLED=false
 VITE_WALLET_PUBLIC_ENABLED=false
 ```
 
-`SUPABASE_SERVICE_ROLE_KEY` é usada apenas por endpoint server-side para convite de usuários. Nunca commitar essa chave.
+`SUPABASE_SERVICE_ROLE_KEY` é utilizada exclusivamente em runtimes server-side autorizados, incluindo convite e recuperação de senha. Nunca commitar essa chave.
 
 ## Segurança
 
@@ -97,13 +98,13 @@ RLS deve permanecer habilitado. A função `public.is_admin()` governa o acesso 
 
 ## Documentação canônica
 
-A documentação completa está em `docs/INDEX.md`.
+Comece pelo [índice canônico e instruções permanentes](docs/INDEX.md). Consulte o [guia de retomada](docs/consolidacao/GUIA_CANONICO.md), a [auditoria e mapa de fontes](docs/consolidacao/MAPA_CORRESPONDENCIA.md) e o [arquivo histórico](docs/archive/README.md). Os documentos especializados são a fonte ativa por assunto; os históricos não constituem instruções vigentes.
 
 ## Status funcional
 
 Implementado:
 
-- cartão público por slug;
+- interface autenticada do proprietário por slug;
 - vCard multilíngue com UTF-8;
 - QR Code rastreável por `/qr/:slug`;
 - painel administrativo;
@@ -115,6 +116,7 @@ Implementado:
 - Guia de Utilização público e gerenciado;
 - favicon e Apple Touch Icon configuráveis;
 - toasts globais;
+- assinatura de e-mail implementada no código;
 - Wallet em standby.
 
 Standby/futuro:
@@ -125,6 +127,6 @@ Standby/futuro:
 - páginas públicas por área/equipe;
 - busca pública de contatos;
 - analytics avançado;
-- assinatura de e-mail;
+- evolução e homologação da assinatura de e-mail existente;
 - FAQ;
 - modo evento.

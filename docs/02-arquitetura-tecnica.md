@@ -36,9 +36,10 @@ BrandSettingsProvider
 └─ VisualModeProvider
    └─ ToastProvider
       └─ BrowserRouter
-         └─ InstallAppProvider
-            ├─ ScrollToTop
-            └─ Routes
+         └─ ActivitySessionProvider
+            └─ InstallAppProvider
+               ├─ ScrollToTop
+               └─ Routes
 ```
 
 Rotas privadas do colaborador são envolvidas por `CollaboratorProvider`.
@@ -119,7 +120,7 @@ Gera imagem PNG pública usada pela assinatura de e-mail.
 /api/admin/invite-user
 ```
 
-Valida admin ativo e atualmente usa Supabase Auth Admin. A arquitetura será revista na frente Resend.
+Valida sessão e perfil administrativo. Utiliza Supabase Auth Admin para convites e permite pré-cadastro administrativo. Os critérios efetivos de autorização e status exigem homologação isolada. A integração direta com Resend permanece planejada.
 
 ### Recuperação de senha
 
@@ -152,4 +153,6 @@ npm.cmd run build
 git diff --check
 ```
 
-O aviso de chunk acima de 500 kB é conhecido e não bloqueia o build.
+O comando build executa primeiro a auditoria estática do tema, depois TypeScript e Vite.
+
+Avisos históricos de tamanho de chunk não representam resultado de uma nova compilação. Registrar o resultado efetivo de cada execução.

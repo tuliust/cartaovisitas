@@ -61,6 +61,12 @@ idioma selecionado → PT → campo legado
 
 A preferência do idioma pode ser armazenada localmente.
 
+## Acesso público e autenticado
+
+A interface React do cartão é autenticada. O acesso público aos dados profissionais ocorre pelos endpoints técnicos autorizados, sujeitos aos critérios de disponibilidade do cartão e às políticas efetivas do banco.
+
+A geração da imagem QR não certifica por si só que o cartão correspondente esteja disponível.
+
 ## vCard
 
 Endpoint:

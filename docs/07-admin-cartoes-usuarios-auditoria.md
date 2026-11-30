@@ -67,7 +67,15 @@ Regras:
 5. `user_profiles` é criado ou atualizado como `pending`.
 6. Auditoria registra o envio.
 
-A migração para Resend está pendente.
+### Pré-cadastro administrativo
+
+O endpoint permite cadastrar de 1 a 20 pessoas por operação, com nome, cargo, departamento e e-mail institucional.
+
+O fluxo sem convite registra o pré-cadastro como inactive. O fluxo com convite utiliza Supabase Auth e registra o estado pending. Ambos possuem registro administrativo correspondente.
+
+Validar separadamente tratamento de falhas, duplicidades, autorização e consistência dos registros em ambiente isolado.
+
+A integração direta com Resend permanece planejada.
 
 Depois da implementação do Resend, revisar:
 
