@@ -2,6 +2,8 @@
 
 Esta pasta concentra a documentação oficial do sistema de cartões digitais da Invest RS.
 
+[Continuidade e consolidação de 30/11/2026](consolidacao/README.md) — consultar antes de retomar ou alterar ambientes.
+
 ## Documentos
 
 1. [Visão geral](01-visao-geral.md)
