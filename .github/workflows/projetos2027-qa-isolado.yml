@@ -1,0 +1,33 @@
+name: PROJETOS 2027 - QA isolado
+on:
+  push:
+    branches: [fix/projetos2027-implementacao-2026-11-30]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      CI: 'true'
+      VITE_SUPABASE_URL: https://fixture.invalid
+      VITE_SUPABASE_ANON_KEY: fixture-only-not-a-real-key
+      VITE_SUPABASE_PUBLISHABLE_KEY: fixture-only-not-a-real-key
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Build and theme contract
+        run: npm run build
+      - name: Visual reconciliation fixtures
+        run: node scripts/visual-reconcile.test.mjs
+      - name: Institutional email parser fixtures
+        run: node scripts/projetos2027-qa-fixture.mjs
+      - name: Lint
+        run: npm run lint
