@@ -41,6 +41,8 @@
   "overrides": {
     "passkit-generator": {
       "joi": "17.13.9"
-    }
+    },
+    "cross-spawn": "7.1.1",
+    "minimatch": "11.0.10"
   }
 }

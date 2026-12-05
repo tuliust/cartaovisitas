@@ -130,3 +130,7 @@ Standby/futuro:
 - evolução e homologação da assinatura de e-mail existente;
 - FAQ;
 - modo evento.
+
+## Ciclo reduzido PROJETOS 2027 — checkpoint 05/12/2026
+
+[Plano operacional vigente](https://github.com/tuliust/projetos2027-automation/blob/main/RETOMADA.md). Base e893a05: instalação, lint, contrato visual e build locais aprovados; audit produção 0/completo 2. Candidato: cross-spawn 7.1.1 e minimatch 11.0.10, preservando override existente de joi; audit completo zero em sandbox lockfile-only. Revalidar npm ci, auditorias, lint e build no Windows. SQL remoto ainda bloqueado; não aplicar migration visual divergente sem conciliação e validação isolada. Preservar identidade visual, main e produção; não publicar antes do aceite.
