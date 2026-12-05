@@ -1,5 +1,7 @@
 # Índice da documentação canônica
 
+> **Ciclo reduzido — 05/12/2026.** Para execução atual, consultar o [checkpoint no README](../README.md#ciclo-reduzido-projetos-2027--checkpoint-05122026) e o [plano central vigente](https://github.com/tuliust/projetos2027-automation/blob/main/RETOMADA.md). As revisões, baselines e roadmaps abaixo permanecem referências históricas e temáticas; não são ordens para retomar escopo ampliado. Candidato de segurança auditado no lockfile, com validação Windows e aceite pendentes. Sem alterações de banco ou produção nesta rodada.
+
 Esta pasta concentra a documentação oficial do sistema de cartões digitais da Invest RS. Revisão de 30/11/2026: [base revisada e validada localmente](https://github.com/tuliust/cartaovisitas/commit/1289453a41fe58a220ead2e210080a0e20175073). A [PR #9](https://github.com/tuliust/cartaovisitas/pull/9) acompanha a integração documental; a homologação funcional permanece separada.
 
 [Continuidade e consolidação de 30/11/2026](consolidacao/README.md) — consultar antes de retomar ou alterar ambientes.
