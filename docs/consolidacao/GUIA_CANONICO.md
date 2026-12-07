@@ -1,5 +1,14 @@
 # Guia de retomada
 
+## Conferência organizacional — 7 de dezembro de 2026
+
+- Clone oficial registrado: `C:\Users\Tulius\Documents\01 - Cartão Visitas\cartaovisitas`. Materiais não versionados em `Projeto`; registros históricos e backups existentes em `Histórico`, ambos no diretório pai do clone. Caminho informado no inventário anterior; disco não reconferido nesta rodada.
+- GitHub `main` conferida em `f9da86d`; Vercel mantém o deployment de `a9b5573` descrito abaixo. A comparação mostra um commit com documentação, `.gitignore` e remoção de três assets sem referência identificada anteriormente; não publicar apenas para igualar SHA.
+- Drive: pasta central de backups / `05 - CARTAOVISITAS` contém `cartaovisitas-f9da86d.bundle` e `cartaovisitas-f9da86d.bundle.sha256`, além das cópias anteriores. Presença confirmada por listagem, sem novo teste dos bytes; conferir a cópia local correspondente sem recriar backups.
+- Supabase original listado como `INACTIVE` em 07/12; histórico remoto de migrações não reconferido nesta rodada. Preservar a exceção `202607250001` do inventário SQL; não reativar nem executar SQL por conveniência.
+- Branches: `docs/consolidacao-projetos-2027-2026-11-29` e `fix/projetos2027-estabilizacao-2026-12-05` não têm commits exclusivos em relação à main conferida; dependências de PR, deploy e worktree ainda precisam ser verificadas antes de exclusão. As outras nove têm commits exclusivos e permanecem preservadas.
+- Pendências organizacionais: reconferir status/HEAD do clone, presença e hash das cópias locais; revisar a pasta `supabase/.temp` fora do clone antes de qualquer limpeza. Homologação e segurança permanecem na issue #7, fora desta rodada. Não criar novos backups nem alterar produção, banco ou histórico.
+
 ## Estado registrado em 6 de dezembro de 2026
 
 | Ambiente | Referência |
