@@ -5,7 +5,7 @@
 | Ambiente | Uso |
 |---|---|
 | Local | Desenvolvimento e QA manual. |
-| Vercel Preview | Validação por branch ou PR, quando utilizado. |
+| Vercel Preview | Validação por branch ou PR com variáveis e Supabase de teste próprios. |
 | Vercel Production | Produção em `https://cartaovisitas.vercel.app`. |
 | Supabase | Auth, Database, RLS, Storage e Edge Functions. |
 
@@ -106,37 +106,17 @@ Regras:
 - `PUBLIC_SITE_URL` deve usar HTTPS em produção.
 - Alterações de variáveis devem ser seguidas por redeploy ou redeploy da função afetada.
 
-## Redirect URLs do Supabase Auth
+## Redirects usados pelo Supabase Auth
 
-Cadastrar em **Authentication → URL Configuration → Redirect URLs**.
+Em **Authentication → URL Configuration → Redirect URLs**, confira os destinos usados pelo código no ambiente correspondente.
 
-### Produção
+| Fluxo | Base | Caminho |
+|---|---|---|
+| Confirmação de cadastro | Origem do frontend | `/meu-cartao/editar` |
+| Convite administrativo | `PUBLIC_SITE_URL` da Vercel Function | `/definir-senha` |
+| Recuperação de senha | `PUBLIC_SITE_URL` da Supabase Edge Function | `/definir-senha` |
 
-```text
-https://cartaovisitas.vercel.app/entrar
-https://cartaovisitas.vercel.app/cadastro
-https://cartaovisitas.vercel.app/meu-cartao
-https://cartaovisitas.vercel.app/meu-cartao/editar
-https://cartaovisitas.vercel.app/admin/login
-https://cartaovisitas.vercel.app/admin/cartoes
-https://cartaovisitas.vercel.app/recuperar-senha
-https://cartaovisitas.vercel.app/definir-senha
-```
-
-### Local — porta 5173
-
-```text
-http://localhost:5173/entrar
-http://localhost:5173/cadastro
-http://localhost:5173/meu-cartao
-http://localhost:5173/meu-cartao/editar
-http://localhost:5173/admin/login
-http://localhost:5173/admin/cartoes
-http://localhost:5173/recuperar-senha
-http://localhost:5173/definir-senha
-```
-
-Adicionar a porta alternativa usada pelo Vite quando necessário.
+A origem de produção é `https://cartaovisitas.vercel.app`. No Supabase de teste, use a origem do Preview ou do frontend local, incluindo a porta real do Vite. A lista efetiva de redirects deve ser conferida no painel do ambiente.
 
 ## Rewrites da Vercel
 
@@ -149,7 +129,7 @@ Regras críticas:
 ## Comandos locais
 
 ```powershell
-npm.cmd install
+npm.cmd ci
 npm.cmd run dev
 npm.cmd run lint
 npm.cmd run build
@@ -158,45 +138,10 @@ git diff --check
 
 ## Deploy
 
-A integração Git pode acionar deployment automático na Vercel. Antes de push ou merge, verificar os gatilhos, ambiente de destino, autorização, backup e rollback. A branch documental não autoriza publicação.
+O [`vercel.json`](../vercel.json) mantém `git.deploymentEnabled.main: false`. A publicação de dezembro foi feita diretamente na Vercel. Antes de um novo release, confirme artefato ou SHA, variáveis do ambiente, disponibilidade de rollback e gatilhos ativos. O [guia de retomada](consolidacao/GUIA_CANONICO.md) identifica o deploy de dezembro.
 
-Depois do deploy, validar:
-
-```text
-/
-/entrar
-/cadastro
-/recuperar-senha
-/definir-senha
-/termos-de-uso-e-privacidade
-/meu-cartao/editar
-/meu-cartao/guia
-/meu-cartao/assinatura-de-email
-/meu-cartao/estatisticas
-/:slug
-/admin/cartoes
-/admin/usuarios
-/admin/auditoria
-/admin/configuracoes
-/qr/:slug?lang=pt
-/api/vcard/:slug?lang=pt
-/api/qr-image/:slug?lang=pt
-```
+Após publicar, confirme o alias e a resposta das páginas públicas e dos assets. Em seguida, use o [checklist de QA](12-qa-checklists.md) para validar sessão e leitura autenticada. Use ambiente isolado para convites, recuperação, escrita e QR rastreável, pois esses fluxos podem enviar mensagens ou gravar no banco.
 
 ## PWA
 
-O manifest fica em:
-
-```text
-public/manifest.webmanifest
-```
-
-Ícones:
-
-```text
-public/icons/app-192.png
-public/icons/app-512.png
-public/icons/app-maskable-512.png
-```
-
-Não existe service worker nesta fase.
+Consulte o [guia de instalação e compartilhamento](14-pwa-instalacao-e-compartilhamento.md) para o manifest, os ícones e a compatibilidade.

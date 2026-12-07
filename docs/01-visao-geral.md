@@ -67,11 +67,6 @@ Os endpoints técnicos de vCard e QR mantêm suas regras próprias e podem ser u
 - O frontend não usa `service_role`.
 - Conteúdo editorial é estruturado, sem HTML arbitrário.
 
-## Frentes ainda abertas
+## Evolução do produto
 
-- correções finais desktop e mobile;
-- homologação visual da superfície sólida do modal PWA existente;
-- substituição ou complementação dos e-mails com Resend;
-- Apple Wallet real;
-- Google Wallet real;
-- catálogo público ou busca de contatos, se aprovado.
+As decisões sobre Resend, Wallet, catálogo e busca de contatos estão no [roadmap](13-roadmap-decisoes-e-backlog.md).

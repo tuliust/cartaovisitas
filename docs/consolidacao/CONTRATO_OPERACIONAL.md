@@ -1,6 +1,6 @@
 # Contrato operacional
 
-**30/11/2026 — preparação documental, não homologação.**
+Consulte o [guia de retomada](GUIA_CANONICO.md) para ver o que já foi validado.
 
 ## Ambientes e evolução
 Banco original é a referência dos dados. Usar backend e dados sintéticos isolados para escrita de teste. A sequência histórica de bootstrap está no [apêndice SQL](../appendix-sql-scripts.md); não reexecutar migrations ou seeds automaticamente. Reconciliação exige comparar schema, histórico, backup e teste isolado. Preservar seis variantes visuais e personalizações; mudanças de tokens devem ser aditivas, idempotentes e verificadas contra baseline.
@@ -13,7 +13,7 @@ Validar integridade e capacidade de restauração de cada componente conforme se
 
 A recuperação funcional local já encerrada não deve ser repetida por causa de pendências de homologação.
 
-## Matriz de aceite (não executada nesta revisão)
+## Matriz de aceite
 
 | Fluxo | Critério |
 |---|---|

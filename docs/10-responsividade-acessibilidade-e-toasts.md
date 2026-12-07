@@ -267,6 +267,6 @@ Características:
 
 Não exibir simultaneamente toast e box inline com a mesma confirmação.
 
-## Estado de revisão visual
+## Validação visual
 
-Pequenas correções desktop e mobile continuam em andamento. Depois da estabilização, comparar este documento novamente com `src/index.css` e as páginas afetadas.
+Use a [matriz de QA](12-qa-checklists.md) para registrar verificações em desktop e mobile por versão.

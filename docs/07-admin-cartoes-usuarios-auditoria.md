@@ -75,17 +75,7 @@ O fluxo sem convite registra o pré-cadastro como inactive. O fluxo com convite 
 
 Validar separadamente tratamento de falhas, duplicidades, autorização e consistência dos registros em ambiente isolado.
 
-A integração direta com Resend permanece planejada.
-
-Depois da implementação do Resend, revisar:
-
-- endpoint;
-- geração do link;
-- template;
-- status do perfil;
-- tratamento de falhas;
-- auditoria;
-- reenvio de convite.
+O [guia de e-mails transacionais](15-emails-transacionais-resend.md) reúne os requisitos para a futura integração com Resend.
 
 ## Auditoria
 

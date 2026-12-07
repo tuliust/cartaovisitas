@@ -178,4 +178,4 @@ supabase/.temp
 - testar RLS depois de policies;
 - testar vCard depois de mudanças de schema;
 - preservar migrations e repairs;
-- revisar fluxos de e-mail após a migração para Resend.
+- revisar os fluxos de e-mail conforme os critérios do [guia de e-mails transacionais](15-emails-transacionais-resend.md).

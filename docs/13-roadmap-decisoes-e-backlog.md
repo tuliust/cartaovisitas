@@ -4,7 +4,7 @@
 
 - Recuperação funcional local concluída em 24/11/2026.
 - Remoção da demonstração e reconexão ao banco original documentadas.
-- Homologação de produção constitui uma fase independente.
+- Deploy de produção de 06/12/2026 concluído. A homologação funcional segue na [issue #7](https://github.com/tuliust/cartaovisitas/issues/7).
 
 Consultar o [guia de continuidade](consolidacao/GUIA_CANONICO.md) para as referências históricas e o [roadmap operacional](consolidacao/ROADMAP.md) para a sequência de trabalho.
 

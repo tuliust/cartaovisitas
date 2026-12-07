@@ -171,7 +171,7 @@ Não armazenar certificados Wallet ou secrets no Storage público.
 
 Não executar scripts de criação ou inicialização sobre o banco original recuperado.
 
-A ordem operacional e os scripts históricos estão em `appendix-sql-scripts.md`.
+O [inventário SQL](appendix-sql-scripts.md) relaciona os scripts históricos e o estado observado das migrações em produção.
 
 O primeiro admin deve ser promovido manualmente após criar o usuário no Auth.
 

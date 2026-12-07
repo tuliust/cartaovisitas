@@ -29,3 +29,6 @@ dist-ssr
 .env.local
 .env.*.local
 !.env.example
+
+# Metadados locais da CLI do Supabase
+/supabase/.temp/

@@ -1,35 +1,36 @@
-# Cartões digitais Invest RS — guia de continuidade
+# Guia de retomada
 
-**30/11/2026.** Base documental: main `5fa1cd70fea5a0dd72c8410c5a294fff7c0e2d36`. A recuperação local foi encerrada em 24/11; não reabrir nem substituir os dados originais. A situação da produção deve ser validada separadamente.
+## Estado registrado em 6 de dezembro de 2026
 
-## Fontes por assunto
+| Ambiente | Referência |
+|---|---|
+| Código | [GitHub `tuliust/cartaovisitas`](https://github.com/tuliust/cartaovisitas), branch `main`. |
+| Clone Windows | `Documents\01 - Cartão Visitas\cartaovisitas`. |
+| Produção | [Site](https://cartaovisitas.vercel.app/) com o [deploy READY de 06/12](https://vercel.com/tuliust/cartaovisitas/dpl_kR1T4tdjiiqNjLeR6i9bMqN4DKbL), enviado diretamente à Vercel a partir de [`a9b5573`](https://github.com/tuliust/cartaovisitas/commit/a9b5573dbf434fe4e27aebda50a961a5984de2ba). |
+| Banco original | [Supabase `mmuzdakjliottmsxfhbd`](https://supabase.com/dashboard/project/mmuzdakjliottmsxfhbd), com sete migrações remotas alinhadas na conferência. A divergência está no [inventário SQL](../appendix-sql-scripts.md). |
 
-O [índice canônico e instruções permanentes](../INDEX.md) define a responsabilidade exclusiva dos documentos temáticos. Não duplicar a lista nem os contratos neste guia de retomada.
+### Validação registrada
 
-## Histórico e decisões preservadas
+- **24/11, ambiente local.** Recuperação concluída com build, login administrativo e leitura dos dados originais. A branch `demo-case` foi removida.
+- **Antes da publicação de dezembro, ambiente local.** Build, lint, auditoria visual e testes de reconciliação visual aprovados para a versão publicada em dezembro.
+- **06/12, produção.** Home, telas de login e recuperação e JavaScript responderam com HTTP 200. O endpoint de vCard retornou HTTP 404 para um slug inexistente.
+- **A homologar.** Login e leitura autenticada no novo deploy, envio de recuperação, vCard e QR com cartão válido, operações de escrita e revisão de segurança. O Supabase de QA hospedado ficou pendente por limite de projetos gratuitos. Acompanhe a [issue de homologação](https://github.com/tuliust/cartaovisitas/issues/7) e os [critérios de QA](../12-qa-checklists.md).
 
-- Recuperação funcional local encerrada em 24/11/2026.
-- Demonstração descontinuada; não substituir os dados originais por mocks.
-- Homologação de produção registrada na [issue de continuidade](https://github.com/tuliust/cartaovisitas/issues/7).
-- Preservar configurações visuais recuperadas.
-- Não reaplicar a migration 202607250001 na forma original.
-- Manter Wallet em standby.
-- Evoluir os e-mails transacionais sem realizar disparos reais durante testes.
+### Cópias preservadas
 
-Consultar o [mapa de fontes](MAPA_CORRESPONDENCIA.md) para os registros históricos imutáveis.
+Os caminhos locais abaixo partem de `Documents\01 - Cartão Visitas\Histórico`.
+
+| Cópia | Localização e escopo |
+|---|---|
+| Git | `Backup Git 20261206-224351\cartaovisitas-a9b5573.bundle`, com SHA-256. A cópia no Drive privado foi conferida contra o arquivo local. |
+| Documentação | `Documentação preservada\CAR_documentacao_29b045e3.zip`, com SHA-256 e manifesto. |
+| Configuração visual | `Supabase Snippet Untitled query.csv`, exportação dos seis templates. Banco, Auth e arquivos do Storage ficaram fora desse backup. |
 
 ## Retomada no Windows
 
-1. Verificar diretório, branch e estado do Git.
-2. Conferir referências remotas sem descartar alterações locais.
-3. Identificar o ambiente e o banco efetivamente configurados, sem imprimir credenciais.
-4. Consultar as pendências e os requisitos do trabalho pretendido.
-5. Usar ambiente isolado para desenvolvimento e testes mutáveis.
-6. Validar alterações, registrar evidências e revisar os gatilhos antes de publicar.
+1. Abra o clone indicado acima e rode `git status --short --branch`. Confira a branch e preserve alterações locais.
+2. Consulte a [configuração dos ambientes](../03-ambientes-variaveis-deploy.md) e confirme o Supabase utilizado antes de iniciar testes.
+3. Use os [comandos locais](../../README.md#desenvolvimento-local) para instalar, compilar e validar.
+4. Antes de testar fluxos que enviam e-mails, gravam eventos ou alteram registros, confirme ambiente isolado e dados sintéticos conforme o [contrato operacional](CONTRATO_OPERACIONAL.md).
 
-Uma retomada não equivale a uma instalação nova ou restauração do banco.
-
-## Precedência
-Código, schema efetivo e decisões datadas prevalecem sobre descrições antigas. Scripts históricos são evidência, não autorização de execução. O estado da integração Resend deve ser confrontado com o código, pois a descrição antiga de variáveis futuras não certifica implementação atual. Wallet permanece standby conforme o escopo publicado. Antes de alterar configuração ou dados, verificar Git, ambiente, backup e rollback. Não copiar segredos ou dados reais para laboratório.
-
-[Contrato operacional](CONTRATO_OPERACIONAL.md) · [Roadmap](ROADMAP.md) · [Mapa de fontes](MAPA_CORRESPONDENCIA.md).
+[Histórico da recuperação e fontes](MAPA_CORRESPONDENCIA.md) · [Roadmap operacional](ROADMAP.md)

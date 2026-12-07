@@ -2,46 +2,22 @@
 
 Este apêndice registra scripts, migrations e reparos. Não excluir arquivos executados: eles compõem a rastreabilidade técnica.
 
-## Migrations recentes
+## Migrações versionadas e conferência de produção
 
-### `202607120001_add_visual_variant_settings_and_titles.sql`
+Em 06/12/2026, o [Supabase original](https://supabase.com/dashboard/project/mmuzdakjliottmsxfhbd) registrava sete versões alinhadas com o Git. O quadro registra a conferência do histórico de migrações. A validação do schema e das permissões segue no [contrato operacional](consolidacao/CONTRATO_OPERACIONAL.md).
 
-Adiciona configurações por variante e títulos de navegador/Apple Touch.
+| Versão | Finalidade | Histórico remoto |
+|---|---|---|
+| [`202607120001`](../supabase/migrations/202607120001_add_visual_variant_settings_and_titles.sql) | Variantes visuais e títulos do navegador e Apple Touch. | Registrada |
+| [`202607120002`](../supabase/migrations/202607120002_add_password_reset_rate_limits.sql) | Limites de recuperação de senha. | Registrada |
+| [`202607130001`](../supabase/migrations/202607130001_add_managed_pages.sql) | Páginas gerenciadas, RLS e conteúdo inicial. | Registrada |
+| [`202607130002`](../supabase/migrations/202607130002_make_usage_guide_public.sql) | Publicação do Guia de Utilização na rota canônica. | Registrada |
+| [`202607130003`](../supabase/migrations/202607130003_update_terms_and_privacy_content.sql) | Atualização dos Termos e da Política de Privacidade. | Registrada |
+| [`202607140001`](../supabase/migrations/202607140001_add_user_pre_registrations.sql) | Pré-cadastros administrativos. | Registrada |
+| [`202607140002`](../supabase/migrations/202607140002_expand_visual_template_tokens.sql) | Expansão dos tokens dos templates. | Registrada |
+| [`202607250001`](../supabase/migrations/202607250001_expand_independent_visual_tokens.sql) | Expansão das cores independentes, com substituição de `visual_variant_settings`. | Mantida fora da publicação para preservar personalizações. |
 
-### `202607120002_add_password_reset_rate_limits.sql`
-
-Adiciona estrutura de rate limit para recuperação de senha.
-
-### `202607130001_add_managed_pages.sql`
-
-Cria:
-
-- `managed_pages`;
-- trigger de `updated_at`;
-- RLS;
-- grants;
-- seeds idempotentes para Termos e Guia.
-
-Os seeds não sobrescrevem conteúdo existente.
-
-### `202607130002_make_usage_guide_public.sql`
-
-Atualiza de forma idempotente o registro `usage_guide`:
-
-- rota canônica para `/guia-de-utilizacao`;
-- visibilidade para `public`;
-- publicação ativa;
-- conteúdo ampliado dos 14 tópicos.
-
-A migration preserva o identificador e a data de criação do registro. A policy pública existente passa a autorizar a leitura anônima depois da mudança de visibilidade.
-
-## Migrations posteriores
-
-O inventário Git também contém migrations de conteúdo editorial, pré-cadastros e expansão de tokens visuais.
-
-A presença de um arquivo no repositório não comprova sua aplicação remota. Conferir schema, histórico efetivo e dependências antes de qualquer execução.
-
-Migrations que alteram configurações visuais persistidas exigem revisão específica para preservar personalizações existentes. Não reaplicar automaticamente.
+O [guia de retomada](consolidacao/GUIA_CANONICO.md#cópias-preservadas) identifica o CSV dos seis templates. Para avaliar uma atualização futura, compare a configuração atual com o candidato e valide o utilitário aditivo `scripts/visual-reconcile.mjs` offline antes de propor uma alteração no banco.
 
 ## Repair
 

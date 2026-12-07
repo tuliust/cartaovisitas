@@ -1,10 +1,10 @@
-# Índice de continuidade
+# Continuidade operacional
 
-30/11/2026 — pacote de revisão documental e continuidade operacional. Consultar as evidências de validação e o controle de integração antes de considerar esta revisão publicada. A homologação funcional permanece independente.
+| Documento | Quando consultar |
+|---|---|
+| [Guia de retomada](GUIA_CANONICO.md) | Para localizar clone, deploy, banco e backups, ou conferir o que foi validado. |
+| [Contrato operacional](CONTRATO_OPERACIONAL.md) | Para planejar testes, alterações de ambiente e critérios de aceite. |
+| [Roadmap operacional](ROADMAP.md) | Para ordenar os próximos trabalhos de homologação e evolução. |
+| [Mapa de fontes](MAPA_CORRESPONDENCIA.md) | Para recuperar a evidência documental registrada em novembro de 2026. |
 
-- [Guia de continuidade](GUIA_CANONICO.md)
-- [Contrato operacional](CONTRATO_OPERACIONAL.md)
-- [Roadmap](ROADMAP.md)
-- [Mapa de fontes](MAPA_CORRESPONDENCIA.md)
-
-O [índice canônico e instruções permanentes](../INDEX.md) é a entrada principal do projeto. Esta pasta contém documentos complementares de continuidade, contrato operacional, sequência de trabalho e evidências; não substitui o índice nem os contratos especializados. Consulte o [arquivo histórico](../archive/README.md). Nenhum original foi removido.
+[Índice dos guias temáticos](../INDEX.md) · [Arquivo histórico](../archive/README.md)

@@ -4,13 +4,13 @@
 
 ```powershell
 npm.cmd run lint
-npm.cmd run qa:theme
 npm.cmd run build
+node scripts/visual-reconcile.test.mjs
 git diff --check
-git status
-git diff --stat
-git diff --name-only
+git status --short
 ```
+
+O build inclui a auditoria estática das seis variantes. O teste de reconciliação usa configurações sintéticas offline. Para o resultado da última publicação, consulte o [registro de validação](consolidacao/GUIA_CANONICO.md#validação-registrada).
 
 ## Níveis de evidência
 

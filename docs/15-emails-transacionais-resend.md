@@ -2,15 +2,7 @@
 
 ## Status
 
-Na versão de código revisada em 30/11/2026, a integração direta com a API Resend não está implementada nos fluxos de convite e recuperação. A configuração efetiva do provedor SMTP remoto não foi verificada.
-
-O fluxo atual utiliza mecanismos do Supabase Auth para:
-
-- convite de usuário;
-- confirmação de cadastro, conforme configuração;
-- recuperação de senha.
-
-Este documento registra requisitos para a nova frente, não uma implementação concluída.
+Convite e recuperação usam o Supabase Auth. A integração direta com a API do Resend está no backlog. O provedor SMTP remoto e a entrega de mensagens no deploy de dezembro ainda requerem conferência.
 
 ## Fluxo atual
 
