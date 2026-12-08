@@ -43,3 +43,9 @@ Os caminhos locais abaixo partem de `Documents\01 - Cartão Visitas\Histórico`.
 4. Antes de testar fluxos que enviam e-mails, gravam eventos ou alteram registros, confirme ambiente isolado e dados sintéticos conforme o [contrato operacional](CONTRATO_OPERACIONAL.md).
 
 [Histórico da recuperação e fontes](MAPA_CORRESPONDENCIA.md) · [Roadmap operacional](ROADMAP.md)
+
+## Checkpoint organizacional — 08/12/2026
+
+- A main conferida antes deste complemento estava em `d53cb6a`, com sincronização Windows registrada por fast-forward na sessão local anterior. Preservar o deploy manual aceito de `a9b5573`; não publicar para igualar SHAs.
+- O bundle `f9da86d` e o manifesto coincidem com o SHA-256 informado pelo Drive; cobertura do checkpoint `d53cb6a` não comprovada. Não recriar backup por conveniência.
+- Das 12 branches adicionais, duas não têm commits exclusivos e dez têm trabalho próprio. Não excluir refs; conferir worktrees e pasta Supabase externa antes de limpar. O projeto Supabase permanece inativo e a migration `202607250001` exclusivamente local. [Evidência](https://github.com/tuliust/cartaovisitas/pull/10#issuecomment-7527548236) e [homologação separada](https://github.com/tuliust/cartaovisitas/issues/7).
