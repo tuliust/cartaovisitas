@@ -49,3 +49,13 @@ Os caminhos locais abaixo partem de `Documents\01 - Cartão Visitas\Histórico`.
 - A main conferida antes deste complemento estava em `d53cb6a`, com sincronização Windows registrada por fast-forward na sessão local anterior. Preservar o deploy manual aceito de `a9b5573`; não publicar para igualar SHAs.
 - O bundle `f9da86d` e o manifesto coincidem com o SHA-256 informado pelo Drive; cobertura do checkpoint `d53cb6a` não comprovada. Não recriar backup por conveniência.
 - Das 12 branches adicionais, duas não têm commits exclusivos e dez têm trabalho próprio. Não excluir refs; conferir worktrees e pasta Supabase externa antes de limpar. O projeto Supabase permanece inativo e a migration `202607250001` exclusivamente local. [Evidência](https://github.com/tuliust/cartaovisitas/pull/10#issuecomment-7527548236) e [homologação separada](https://github.com/tuliust/cartaovisitas/issues/7).
+
+## Fechamento organizacional — 10/12/2026
+
+Este checkpoint complementa e prevalece sobre pendências organizacionais datadas de 08/12. O corte refere-se à auditoria Windows, não a um novo deploy.
+
+- Fast-forward do clone local `d53cb6a` → `e84339e` concluído; árvore limpa no corte auditado.
+- Dois registros de worktree obsoletos removidos após conferir caminhos ausentes, objetos alcançáveis e metadados preservados. Um worktree principal permaneceu; nenhuma branch ou ref foi excluída. Duas branches candidatas conferidas e mantidas.
+- Dois bundles locais passaram por importação isolada e FSCK. O corte histórico `f9da86d` foi comprovado, mas não a cobertura de `e84339e`. Preservar materiais externos, entregas e a migration exclusivamente local; revisão específica pendente.
+- Homologação autenticada e recuperação do banco permanecem separadas; não ativar ou reaplicar migrations por conveniência.
+- Novos bundles não autorizados nesta etapa. Preservar backups existentes e arquivos únicos. Não publicar nem alterar dados ou configuração apenas para integrar documentação.
