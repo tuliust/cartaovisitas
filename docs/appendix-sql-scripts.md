@@ -15,7 +15,7 @@ Em 06/12/2026, o [Supabase original](https://supabase.com/dashboard/project/mmuz
 | [`202607130003`](../supabase/migrations/202607130003_update_terms_and_privacy_content.sql) | Atualização dos Termos e da Política de Privacidade. | Registrada |
 | [`202607140001`](../supabase/migrations/202607140001_add_user_pre_registrations.sql) | Pré-cadastros administrativos. | Registrada |
 | [`202607140002`](../supabase/migrations/202607140002_expand_visual_template_tokens.sql) | Expansão dos tokens dos templates. | Registrada |
-| [`202607250001`](../supabase/migrations/202607250001_expand_independent_visual_tokens.sql) | Expansão das cores independentes, com substituição de `visual_variant_settings`. | Mantida fora da publicação para preservar personalizações. |
+| [`202607250001`](../supabase/migrations/202607250001_expand_independent_visual_tokens.sql) | Expansão aditiva das cores independentes, preservando `visual_variant_settings`. | Pendente no ledger de produção; original destrutivo arquivado; não executar sem autorização. |
 
 O [guia de retomada](consolidacao/GUIA_CANONICO.md#cópias-preservadas) identifica o CSV dos seis templates. Para avaliar uma atualização futura, compare a configuração atual com o candidato e valide o utilitário aditivo `scripts/visual-reconcile.mjs` offline antes de propor uma alteração no banco.
 
@@ -112,3 +112,9 @@ Resultado esperado: zero linhas.
 - revalidar RLS;
 - sincronizar `database.types.ts`;
 - não alterar production automaticamente.
+
+## Revisão focal de 10/12/2026 — tokens visuais
+
+O Supabase original `mmuzdakjliottmsxfhbd` está `ACTIVE_HEALTHY`, sa-east-1, PostgreSQL 17. Ledger de produção: sete versões; `202607250001` não registrada. Não há branches Supabase de desenvolvimento listadas. O arquivo estava versionado no Git, não apenas no Windows; a expressão histórica 'exclusivamente local' significava não aplicado no ledger remoto. Não foi possível verificar instâncias locais/externas não conectadas; antes de usar esta versão em outro ambiente, conferir seu histórico e não reparar/reaplicar uma migration já registrada.
+
+Consulta somente leitura: um singleton, seis objetos com 45 tokens cada (270/270), zero chaves ausentes ou extras; 12 valores divergem do padrão histórico (dark_black 8, light_image_3 2, light_image_4 2). O SQL antigo sobrescrevia integralmente o JSON e o timestamp. Simulação de merge aditivo retornou o JSON original. Não há necessidade de executar a migration no banco atual. A versão corrigida da migration pendente preserva valores e chaves extras, completa apenas ausências, rejeita estrutura/tipos inválidos ou singleton ausente, usa lock da linha e evita UPDATE quando não há mudanças. Não cria funções persistentes nem muda RLS/grants. Original preservado byte a byte em `docs/archive/202607250001_expand_independent_visual_tokens.sql.original`, blob `1b16386a5ce85ae890f4202698212f96b6dca14e`; não executar arquivo histórico. Testes SQL em PostgreSQL 17 descartável via `bash scripts/test-visual-migration.sh` (Docker, sem portas ou credenciais reais) e testes JS offline `node scripts/visual-reconcile.test.mjs`. A aplicação/registro no ledger remoto não está autorizada por esta revisão; não usar migration repair para simular aplicação. Produção Vercel preservada. [Evidência na issue #7](https://github.com/tuliust/cartaovisitas/issues/7#issuecomment-7604942499).

@@ -1,7 +1,12 @@
--- Define tokens independentes e uma paleta completa para os seis templates.
--- O JSON continua na mesma coluna, preservando o contrato do banco e o RLS existente.
-update public.brand_settings
-set visual_variant_settings = $template_tokens$
+-- 202607250001 was not registered in the production ledger on 2026-12-10.
+-- Original destructive version preserved verbatim under docs/archive (blob
+-- 1b16386a5ce85ae890f4202698212f96b6dca14e). Do not replay it.
+-- Add missing variants/tokens only. Existing values and unknown keys win.
+-- Reject malformed existing data without silently replacing it.
+-- No UPDATE (including updated_at) when the JSON is already complete.
+DO $reconcile$
+DECLARE
+  defaults constant jsonb := $template_tokens$
 {
   "dark_black": {
     "primary_color": "#ffffff",
@@ -286,6 +291,50 @@ set visual_variant_settings = $template_tokens$
     "modal_backdrop_opacity": 0.42
   }
 }
-$template_tokens$::jsonb,
-    updated_at = now()
-where singleton = true;
+$template_tokens$::jsonb;
+  current_settings jsonb;
+  next_settings jsonb;
+  variant record;
+  token record;
+  actual_variant jsonb;
+BEGIN
+  -- Production has UNIQUE(singleton), CHECK(singleton). Lock the one row
+  -- before reading to avoid replacing concurrent edits with stale JSON.
+  SELECT visual_variant_settings INTO STRICT current_settings
+    FROM public.brand_settings WHERE singleton = true FOR UPDATE;
+
+  IF jsonb_typeof(current_settings) IS DISTINCT FROM 'object' THEN
+    RAISE EXCEPTION 'visual reconciliation blocked: invalid root';
+  END IF;
+
+  next_settings := current_settings;
+  FOR variant IN SELECT key, value FROM jsonb_each(defaults) LOOP
+    IF NOT (current_settings ? variant.key) THEN
+      next_settings := next_settings || jsonb_build_object(variant.key, variant.value);
+      CONTINUE;
+    END IF;
+
+    actual_variant := current_settings -> variant.key;
+    IF jsonb_typeof(actual_variant) IS DISTINCT FROM 'object' THEN
+      RAISE EXCEPTION 'visual reconciliation blocked: invalid variant %', variant.key;
+    END IF;
+    FOR token IN SELECT key, value FROM jsonb_each(variant.value) LOOP
+      IF (actual_variant ? token.key) AND
+         jsonb_typeof(actual_variant -> token.key) IS DISTINCT FROM jsonb_typeof(token.value) THEN
+        RAISE EXCEPTION 'visual reconciliation blocked: invalid token %.%', variant.key, token.key;
+      END IF;
+    END LOOP;
+    -- Right-hand object wins only at the token level, preserving every
+    -- existing value, including zero, empty string and extra keys.
+    next_settings := next_settings || jsonb_build_object(
+      variant.key, variant.value || actual_variant
+    );
+  END LOOP;
+
+  IF next_settings IS DISTINCT FROM current_settings THEN
+    UPDATE public.brand_settings
+      SET visual_variant_settings = next_settings, updated_at = now()
+      WHERE singleton = true;
+  END IF;
+END;
+$reconcile$;
