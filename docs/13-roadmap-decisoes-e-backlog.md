@@ -130,3 +130,7 @@ Motivo: governança permanece operacional.
 ## Governança
 
 Nenhum item de roadmap constitui autorização automática de desenvolvimento.
+
+## Encerramento focal — 10/12/2026 (BRT)
+
+Decisão: encerrar risco de sobrescrita no código versionado, sem executar SQL na produção nem republicar Vercel. Em 10/12/2026 BRT, o PR #13 integrou a correção idempotente em `f2b0b350d23cd149ef31a79f98a51685740f00a5`. O terminal do titular comprovou fast-forward `acee687` → `f2b0b35`, árvore limpa e 0/0. A revisão documental subsequente requer apenas novo fast-forward; não representa mudança funcional nem nova publicação. Supabase original `mmuzdakjliottmsxfhbd` ativo; 7 versões registradas de 8 arquivos. Comparativo pós-merge somente leitura: 270/270 tokens presentes, zero ausentes, 12 valores diferentes dos defaults preservados; merge aditivo sem diferenças. `202607250001` corrigida no Git, não aplicada ao banco; não executar `db push`, replay do original ou `migration repair` por conveniência. Não há necessidade de escrita para completar tokens. Alertas adicionais, homologação funcional e organização externa permanecem no backlog.

@@ -282,3 +282,7 @@ Após a implementação do Resend:
 - colagem no Gmail;
 - imagens HTTPS;
 - aparência institucional fixa independentemente do modo da página.
+
+## Encerramento focal — 10/12/2026 (BRT)
+
+[CI 48679632627](https://github.com/tuliust/cartaovisitas/actions/runs/48679632627): 9/9 testes JS e 9/9 cenários PostgreSQL 17 descartável, além da comparação de defaults e integridade do original. Reproduzir com `node scripts/visual-reconcile.test.mjs` e `bash scripts/test-visual-migration.sh` em ambiente Bash com Docker; suíte cria PostgreSQL 17 descartável sem portas/credenciais reais. Valida 270 defaults, preservação de valores/extras, preenchimento de ausências, no-op incluindo timestamp, rejeição de dados inválidos e ausência do singleton. Testes não homologam login, RLS real, escrita, QR ou Wallet. [PR #13](https://github.com/tuliust/cartaovisitas/pull/13) · [Issue #7 — evidências](https://github.com/tuliust/cartaovisitas/issues/7#issuecomment-7605061255)

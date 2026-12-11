@@ -26,3 +26,7 @@ A recuperação funcional local já encerrada não deve ser repetida por causa d
 | Release | Build, testes, backup, domínio, SHA e rollback aprovados |
 
 Detalhes sensíveis, evidências de laboratório e pendências ficam na gestão privada. Ver [QA](../12-qa-checklists.md).
+
+## Encerramento focal — 10/12/2026 (BRT)
+
+Aceite focal: correção da migration integrada, [CI 48679632627](https://github.com/tuliust/cartaovisitas/actions/runs/48679632627): 9/9 testes JS e 9/9 cenários PostgreSQL 17 descartável, além da comparação de defaults e integridade do original. Supabase original `mmuzdakjliottmsxfhbd` ativo; 7 versões registradas de 8 arquivos. Comparativo pós-merge somente leitura: 270/270 tokens presentes, zero ausentes, 12 valores diferentes dos defaults preservados; merge aditivo sem diferenças. `202607250001` corrigida no Git, não aplicada ao banco; não executar `db push`, replay do original ou `migration repair` por conveniência. Não há necessidade de escrita para completar tokens. Não equivale a homologação funcional, restauração integral, revisão completa de RLS ou aceite de escrita. Instâncias externas/locais não conectadas: conferir ledger antes de usar versão corrigida. [PR #13](https://github.com/tuliust/cartaovisitas/pull/13) · [Issue #7 — evidências](https://github.com/tuliust/cartaovisitas/issues/7#issuecomment-7605061255)
