@@ -34,3 +34,7 @@
 - [Arquivo histórico](archive/README.md) preserva documentos anteriores e seu manifesto de integridade.
 
 Ao atualizar a documentação, edite o guia responsável pelo assunto e use links nos demais. Registre a data e a evidência de cada verificação. Build, deploy, teste de disponibilidade e homologação funcional têm critérios próprios. Use a [matriz de aceite](consolidacao/CONTRATO_OPERACIONAL.md) para registrar o escopo de cada etapa.
+
+## Encerramento focal — 10/12/2026 (BRT)
+
+A pendência focal da migration visual foi corrigida e testada; o [guia canônico](consolidacao/GUIA_CANONICO.md) registra o encerramento técnico e a sincronização comprovada. Consulte o [apêndice SQL](appendix-sql-scripts.md), os [testes isolados](12-qa-checklists.md) e a [revisão de segurança](11-seguranca-governanca-e-operacao.md).

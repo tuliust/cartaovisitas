@@ -179,3 +179,7 @@ supabase/.temp
 - testar vCard depois de mudanças de schema;
 - preservar migrations e repairs;
 - revisar os fluxos de e-mail conforme os critérios do [guia de e-mails transacionais](15-emails-transacionais-resend.md).
+
+## Encerramento focal — 10/12/2026 (BRT)
+
+Advisors de 10/12/2026 BRT: 1 INFO (`password_reset_rate_limits` com RLS sem policy), 4 WARN de EXECUTE (`is_admin()` e `protect_business_card_owner()`, anon/authenticated) e 1 WARN de proteção contra senhas vazadas. `consume_password_reset_rate_limit()` sem EXECUTE para anon/authenticated. RLS 8/8. Analisar corpos, dependências e finalidade antes de revogar grants; alerta não comprova exploração. Nenhuma alteração de permissões realizada. Migration visual corrigida e testada em laboratório, não aplicada ao banco. [PR #13](https://github.com/tuliust/cartaovisitas/pull/13) · [Issue #7 — evidências](https://github.com/tuliust/cartaovisitas/issues/7#issuecomment-7605061255)
