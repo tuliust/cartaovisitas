@@ -48,7 +48,7 @@ Os caminhos locais abaixo partem de `Documents\01 - Cartão Visitas\Histórico`.
 
 - A main conferida antes deste complemento estava em `d53cb6a`, com sincronização Windows registrada por fast-forward na sessão local anterior. Preservar o deploy manual aceito de `a9b5573`; não publicar para igualar SHAs.
 - O bundle `f9da86d` e o manifesto coincidem com o SHA-256 informado pelo Drive; cobertura do checkpoint `d53cb6a` não comprovada. Não recriar backup por conveniência.
-- Das 12 branches adicionais, duas não têm commits exclusivos e dez têm trabalho próprio. Não excluir refs; conferir worktrees e pasta Supabase externa antes de limpar. O projeto Supabase permanece inativo e a migration `202607250001` exclusivamente local. [Evidência](https://github.com/tuliust/cartaovisitas/pull/10#issuecomment-7527548236) e [homologação separada](https://github.com/tuliust/cartaovisitas/issues/7).
+- Das 12 branches adicionais, duas não têm commits exclusivos e dez têm trabalho próprio. Não excluir refs; conferir worktrees e pasta Supabase externa antes de limpar. No corte anterior, o projeto Supabase estava inativo e a migration `202607250001` não constava no ledger remoto; ver revisão de 10/12 abaixo. [Evidência](https://github.com/tuliust/cartaovisitas/pull/10#issuecomment-7527548236) e [homologação separada](https://github.com/tuliust/cartaovisitas/issues/7).
 
 ## Fechamento organizacional — 10/12/2026
 
@@ -56,6 +56,12 @@ Este checkpoint complementa e prevalece sobre pendências organizacionais datada
 
 - Fast-forward do clone local `d53cb6a` → `e84339e` concluído; árvore limpa no corte auditado.
 - Dois registros de worktree obsoletos removidos após conferir caminhos ausentes, objetos alcançáveis e metadados preservados. Um worktree principal permaneceu; nenhuma branch ou ref foi excluída. Duas branches candidatas conferidas e mantidas.
-- Dois bundles locais passaram por importação isolada e FSCK. O corte histórico `f9da86d` foi comprovado, mas não a cobertura de `e84339e`. Preservar materiais externos, entregas e a migration exclusivamente local; revisão específica pendente.
+- Dois bundles locais passaram por importação isolada e FSCK. O corte histórico `f9da86d` foi comprovado, mas não a cobertura de `e84339e`. Preservar materiais externos, entregas e a migration pendente no ledger remoto; ver revisão de 10/12 abaixo.
 - Homologação autenticada e recuperação do banco permanecem separadas; não ativar ou reaplicar migrations por conveniência.
 - Novos bundles não autorizados nesta etapa. Preservar backups existentes e arquivos únicos. Não publicar nem alterar dados ou configuração apenas para integrar documentação.
+
+## Revisão focal de 10/12/2026 — tokens visuais
+
+O Supabase original `mmuzdakjliottmsxfhbd` está `ACTIVE_HEALTHY`, sa-east-1, PostgreSQL 17. Ledger de produção: sete versões; `202607250001` não registrada. Não há branches Supabase de desenvolvimento listadas. O arquivo estava versionado no Git, não apenas no Windows; a expressão histórica 'exclusivamente local' significava não aplicado no ledger remoto. Não foi possível verificar instâncias locais/externas não conectadas; antes de usar esta versão em outro ambiente, conferir seu histórico e não reparar/reaplicar uma migration já registrada.
+
+Consulta somente leitura: um singleton, seis objetos com 45 tokens cada (270/270), zero chaves ausentes ou extras; 12 valores divergem do padrão histórico (dark_black 8, light_image_3 2, light_image_4 2). O SQL antigo sobrescrevia integralmente o JSON e o timestamp. Simulação de merge aditivo retornou o JSON original. Não há necessidade de executar a migration no banco atual. A versão corrigida da migration pendente preserva valores e chaves extras, completa apenas ausências, rejeita estrutura/tipos inválidos ou singleton ausente, usa lock da linha e evita UPDATE quando não há mudanças. Não cria funções persistentes nem muda RLS/grants. Original preservado byte a byte em `docs/archive/202607250001_expand_independent_visual_tokens.sql.original`, blob `1b16386a5ce85ae890f4202698212f96b6dca14e`; não executar arquivo histórico. Testes SQL em PostgreSQL 17 descartável via `bash scripts/test-visual-migration.sh` (Docker, sem portas ou credenciais reais) e testes JS offline `node scripts/visual-reconcile.test.mjs`. A aplicação/registro no ledger remoto não está autorizada por esta revisão; não usar migration repair para simular aplicação. Produção Vercel preservada. [Evidência na issue #7](https://github.com/tuliust/cartaovisitas/issues/7#issuecomment-7604942499).
