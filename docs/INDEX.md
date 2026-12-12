@@ -1,6 +1,6 @@
 # Documentação dos Cartões Digitais da Invest RS
 
-> **Navegação vigente — 10/12/2026.** [Guia canônico](consolidacao/GUIA_CANONICO.md) é a referência para o fechamento local de 10/12, backups e pendências. Os guias numerados continuam responsáveis por cada tema; [continuidade](consolidacao/README.md) reúne contratos e [arquivo histórico](archive/README.md) preserva as fontes anteriores.
+> **Navegação vigente — 11/12/2026.** [Guia canônico](consolidacao/GUIA_CANONICO.md) é a referência para o checkpoint de sincronização, fechamento focal de 10/12, backups e pendências. O [roadmap operacional](consolidacao/ROADMAP.md) organiza trabalhos futuros sem reabrir a recuperação concluída. Os guias numerados continuam responsáveis por cada tema; [continuidade](consolidacao/README.md) reúne contratos e [arquivo histórico](archive/README.md) preserva as fontes anteriores.
 
 - [Retomar o projeto](consolidacao/GUIA_CANONICO.md) para consultar a publicação, o banco, as cópias de segurança e a homologação.
 - [Rodar a aplicação localmente](../README.md#desenvolvimento-local) para preparar o clone e executar as verificações.
